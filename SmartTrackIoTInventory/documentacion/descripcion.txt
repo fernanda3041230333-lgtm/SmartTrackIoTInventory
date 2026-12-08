@@ -1,0 +1,11 @@
+Nombre del proyecto:
+SmartTrack IoT & Inventory Platform
+
+Problema:
+Muchas empresas tienen dificultades para controlar sus inventarios y localizar sus activos en tiempo real, lo que puede provocar pérdidas y errores en los registros.
+
+Objetivo:
+Desarrollar una plataforma inteligente que permita administrar inventarios y rastrear activos mediante tecnología IoT.
+
+Descripción:
+SmartTrack es un sistema que integra tecnologías RFID, códigos QR y sensores IoT para facilitar el seguimiento de productos, consultar información y mejorar el control de inventarios.
