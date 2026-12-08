@@ -4,39 +4,472 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartTrack IoT</title>
+    <title>SmartTrack | Gestión Inteligente</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f8ff;
+            color: #263653;
+            line-height: 1.6;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            background: #071b3d;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38d9e6;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #38d9e6;
+        }
+
+        /* PORTADA */
+        .hero {
+            background: linear-gradient(125deg, #071b3d, #0755a5, #6739c7);
+            color: white;
+            padding: 100px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 45px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 350px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(56, 217, 230, 0.17);
+            color: #65f1ed;
+            border: 1px solid #65f1ed;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #55e4ed;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #e0ebff;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #36d6df;
+            color: #071b3d;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        .hero-visual {
+            flex: 1 1 280px;
+            text-align: center;
+        }
+
+        .tech-icon {
+            font-size: 145px;
+            background: rgba(255,255,255,0.12);
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 35px;
+            padding: 30px;
+            display: inline-block;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            color: #092d61;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* DESCRIPCIÓN */
+        .about {
+            text-align: center;
+            background: white;
+        }
+
+        .about-text {
+            max-width: 850px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        /* BENEFICIOS */
+        .benefits {
+            background: #edf4ff;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(22, 60, 110, 0.08);
+            border-bottom: 5px solid #32cbd9;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(22, 60, 110, 0.15);
+        }
+
+        .card:nth-child(2) {
+            border-bottom-color: #7451dc;
+        }
+
+        .card:nth-child(3) {
+            border-bottom-color: #23b78c;
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #103c79;
+            margin-bottom: 12px;
+        }
+
+        /* TECNOLOGÍAS */
+        .technology {
+            background: white;
+            text-align: center;
+        }
+
+        .tech-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tech-item {
+            background: #e9f4ff;
+            color: #124a87;
+            border: 1px solid #c8e3ff;
+            border-radius: 30px;
+            padding: 13px 24px;
+            font-weight: bold;
+        }
+
+        /* LLAMADO A LA ACCIÓN */
+        .cta {
+            text-align: center;
+            color: white;
+            background: linear-gradient(120deg, #0755a5, #653bc4);
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: #e4ecff;
+        }
+
+        .cta .button {
+            background: white;
+            color: #174b9b;
+        }
+
+        /* CONTACTO */
+        .contact {
+            text-align: center;
+            background: #f4f8ff;
+        }
+
+        .contact-box {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(22,60,110,0.08);
+        }
+
+        .contact-box p {
+            margin: 10px 0;
+        }
+
+        .contact-box strong {
+            color: #0755a5;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: #071b3d;
+            color: white;
+            padding: 28px 8%;
+            text-align: center;
+        }
+
+        footer span {
+            color: #43dce6;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 5px 8px;
+            }
+
+            .hero {
+                padding: 65px 7%;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .tech-icon {
+                font-size: 90px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>SmartTrack IoT & Inventory Platform</h1>
-        <h2>El control inteligente de tu inventario comienza aquí</h2>
+    <nav>
+        <div class="logo">⚡ SmartTrack</div>
+
+        <div>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+
+        <div class="hero-text">
+            <span class="tag">TECNOLOGÍA INTELIGENTE PARA TU NEGOCIO</span>
+
+            <h1>
+                Controla tu inventario.
+                <span>Conecta tu futuro.</span>
+            </h1>
+
+            <p>
+                SmartTrack transforma la administración de inventarios
+                mediante tecnología IoT, RFID y códigos QR.
+                Mantén tus activos organizados y bajo control.
+            </p>
+
+            <a href="#beneficios" class="button">Descubre SmartTrack →</a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="tech-icon">📦</div>
+        </div>
+
     </header>
 
-    <main>
-        <section>
+    <section class="about" id="nosotros">
+
+        <div class="section-title">
             <h2>¿Qué es SmartTrack?</h2>
+            <p>Innovación tecnológica para una administración más eficiente.</p>
+        </div>
 
+        <div class="about-text">
             <p>
-                SmartTrack es una plataforma inteligente que permite
-                gestionar inventarios y realizar el seguimiento de activos
-                mediante tecnologías IoT, RFID y códigos QR.
+                SmartTrack IoT & Inventory Platform es una propuesta
+                tecnológica diseñada para mejorar el control de inventarios
+                y el seguimiento de activos.
             </p>
 
-            <p>
-                Nuestro objetivo es facilitar el control de productos,
-                mejorar la organización y ofrecer información actualizada
-                para una mejor administración.
-            </p>
-
-            <h3>¡Conoce una nueva forma de administrar tu inventario!</h3>
+            <br>
 
             <p>
-                Descubre cómo SmartTrack puede ayudarte a optimizar
-                tus procesos y mantener tus activos bajo control.
+                Integra herramientas de identificación y sensores inteligentes
+                para facilitar el registro, consulta y monitoreo de información.
+                Su propósito es ayudar a las empresas a optimizar sus procesos
+                y tomar mejores decisiones.
             </p>
-        </section>
-    </main>
+        </div>
+
+    </section>
+
+    <section class="benefits" id="beneficios">
+
+        <div class="section-title">
+            <h2>¿Por qué elegir SmartTrack?</h2>
+            <p>Descubre cómo la tecnología puede hacer más sencillo el control de tus inventarios.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Control en tiempo real</h3>
+                <p>
+                    Consulta información actualizada de tus inventarios
+                    y facilita el seguimiento de tus productos.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📡</div>
+                <h3>Seguimiento inteligente</h3>
+                <p>
+                    Identifica y rastrea activos mediante tecnologías
+                    RFID y códigos QR.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Mayor organización</h3>
+                <p>
+                    Optimiza tus procesos, organiza tus registros
+                    y ayuda a reducir errores administrativos.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="technology">
+
+        <div class="section-title">
+            <h2>Tecnología que nos impulsa</h2>
+            <p>Herramientas que forman parte de la propuesta SmartTrack.</p>
+        </div>
+
+        <div class="tech-list">
+            <div class="tech-item">🌐 Internet de las cosas (IoT)</div>
+            <div class="tech-item">🏷️ RFID</div>
+            <div class="tech-item">🔎 Códigos QR</div>
+            <div class="tech-item">📈 Monitoreo inteligente</div>
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>¡Lleva tu inventario al siguiente nivel!</h2>
+
+        <p>
+            Descubre una nueva manera de administrar, organizar
+            y dar seguimiento a tus activos con SmartTrack.
+        </p>
+
+        <a href="#contacto" class="button">Conoce más →</a>
+
+    </section>
+
+    <section class="contact" id="contacto">
+
+        <div class="section-title">
+            <h2>Contáctanos</h2>
+            <p>Conoce más sobre nuestra propuesta tecnológica.</p>
+        </div>
+
+        <div class="contact-box">
+            <p><strong>Proyecto:</strong> SmartTrack IoT & Inventory Platform</p>
+            <p><strong>Correo:</strong> contacto@smarttrack.example</p>
+            <p><strong>Área:</strong> Soluciones inteligentes de inventario</p>
+            <p>¡La innovación comienza con un mejor control!</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 <span>SmartTrack IoT</span> | Gestión inteligente de inventarios</p>
+        <p>Tecnología, innovación y organización.</p>
+    </footer>
 
 </body>
 </html>
